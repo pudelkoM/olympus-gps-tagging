@@ -199,7 +199,7 @@ Field details:
   already‑recorded track (the geotag use case), each sentence must carry **that
   point's own UTC time**, since the camera matches the NMEA time against each
   photo's EXIF capture time — stamping every point with "now" would match
-  nothing. The companion `gps.py` does this.
+  nothing. The companion `olympus` package does this.
 * Everything else is a fixed placeholder: GGA fix‑quality `1`, sats `00`, HDOP
   `00.00`, altitude `0.0 M`, geoid `0 M`, DGPS age `0`; RMC status `A`, speed
   `000.0`, course `000.0`, magnetic variation `00`.
@@ -236,5 +236,5 @@ for i, ch in enumerate(chunks):                          # PHASE 2: persist (opt
     POST req_storegpsinfo.cgi?mode={mode}&date={yyyymmddhhmmss}  body=<same chunk>
 ```
 
-See the companion `gps.py` for a runnable implementation written against the
-`olympus-wifi` `OlympusCamera` class.
+See the companion `olympus` Go package for a runnable implementation, and
+`README.md` for the command-line tool built on it.
